@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<title>ShopLedger architecture and order flow</title>
+<style>text{font:16px sans-serif;fill:#17334b}.h{font:bold 20px sans-serif}.k{font:bold 14px sans-serif;letter-spacing:1px;fill:#13665f}.n{font:bold 17px monospace}.s{font:14px sans-serif}</style>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#397a79" d="M0 0L6 3L0 6Z"/></marker></defs>
+<rect width="1200" height="800" fill="#f3f7fa"/>
+<text x="40" y="49" style="font:bold 31px sans-serif">ShopLedger / From cart to invoice</text>
+<text x="800" y="46" class="k">1–8   ORDER FLOW</text><rect x="995" y="31" width="20" height="18" rx="4" fill="#ffe4ac" stroke="#ae6512"/><text x="1025" y="46">Invoice ticket</text>
+<g fill="white" stroke="#bfd1df">
+<rect x="40" y="85" width="285" height="100" rx="12"/>
+<rect x="385" y="85" width="435" height="100" rx="12"/>
+<rect x="870" y="85" width="290" height="100" rx="12"/>
+<rect x="40" y="233" width="1120" height="97" rx="12"/>
+<rect x="40" y="379" width="710" height="368" rx="12"/>
+<rect x="785" y="379" width="375" height="122" rx="12"/>
+<rect x="785" y="540" width="375" height="207" rx="12" fill="#ffe4ac" stroke="#ae6512"/>
+</g>
+<g stroke="#397a79" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M325 135H385"/><path d="M870 135H820"/><path d="M525 185V233"/><path d="M435 330V379"/><path d="M750 441H785"/><path d="M972 501V540"/>
+</g>
+<text x="60" y="120" class="h">1   Browser · public/</text><text x="60" y="149" class="n">POST /api/orders</text><text x="60" y="171" class="s">js/app.js sends the cart</text>
+<text x="406" y="120" class="h">2   server.js · Express</text><text x="406" y="148">Serves public/ and mounts routers at /api</text><text x="406" y="171" class="s">Handles GET /orders/:id/invoice directly</text>
+<text x="890" y="120" class="h">config.js</text><text x="890" y="148">Port, shop, inventory rules,</text><text x="890" y="170">HSN slabs and coupons</text>
+<text x="60" y="259" class="k">ROUTES/   ·   API ROUTERS</text>
+<path d="M315 266V318M585 266V318M855 266V318" stroke="#bfd1df"/>
+<text x="60" y="287" class="n">products.js</text><text x="60" y="311" class="s">Catalog and coupons</text>
+<text x="335" y="287" class="n">3  orders.js</text><text x="335" y="311" class="s">Place, list, retrieve, cancel</text>
+<text x="605" y="287" class="n">customers.js</text><text x="605" y="311" class="s">Khata accounts and settlements</text>
+<text x="875" y="287" class="n">reports.js</text><text x="875" y="311" class="s">Dashboard, GST, preview, export</text>
+<text x="60" y="411" class="k">LIB/   ·   CALLS DURING ORDER PLACEMENT</text>
+<text x="60" y="446" class="n">4  store.js</text><text x="285" y="446">read() loads the database</text>
+<text x="60" y="479" class="n">   inventory.js</text><text x="285" y="479">find() resolves products, check() checks stock</text>
+<text x="60" y="515" class="n">5  coupons.js</text><text x="285" y="515">normalizeCode(), validate(), calculateDiscount()</text>
+<text x="60" y="548" class="n">pricing.js</text><text x="285" y="548">computeTotals() allocates the discount by line</text>
+<text x="60" y="581" class="n">tax.js</text><text x="285" y="581">getRateForItem() resolves GST by HSN</text>
+<text x="60" y="617" class="n">6  ledger.js</text><text x="285" y="617">chargeOrderToKhata() for credit sales only</text>
+<text x="60" y="653" class="n">7  inventory.js</text><text x="285" y="653">reserve() deducts stock</text>
+<text x="60" y="686" class="n">orders.js + dates.js</text><text x="285" y="686">add() assigns an ID and uses today()</text>
+<text x="60" y="722" class="n">8  store.js</text><text x="285" y="722">appendAudit() and write() precede HTTP 201</text>
+<text x="806" y="412" class="h">data/db.json</text><text x="806" y="440">Products, orders, customers, settlements,</text><text x="806" y="463">audit log and ID counters</text><text x="806" y="486" class="s">store.js reads and rewrites the whole file</text>
+<text x="806" y="570" class="k">SEPARATE READ   ·   PRINT VIEW</text><text x="806" y="599" class="h">lib/invoice.js</text>
+<text x="806" y="627">server.js loads the order via store.read()</text><text x="806" y="650">and orders.get(), then calls render().</text>
+<text x="806" y="678" class="n">computeInvoiceFigures()</text><text x="806" y="701">Recalculates GST and discounts.</text><text x="806" y="726" class="s">lib/reports.js uses it for GST reconciliation.</text>
+<text x="40" y="781" class="s">Read steps 1–8 in sequence. The print view runs only when requested and can differ from the saved order.</text>
+</svg>
